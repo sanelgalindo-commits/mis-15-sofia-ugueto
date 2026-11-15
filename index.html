@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis 15 Años - Sofía Ugueto | Una Noche Encantada</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tone.js para melodía instrumental mágica sintetizada sin enlaces externos -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <!-- Font Awesome para iconos elegantes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Fuentes de cuento de hadas y caligrafía -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: {
+              950: '#070c1d',
+              900: '#0d1633',
+              800: '#15224b',
+              700: '#1e326e',
+            },
+            gold: {
+              300: '#fae596',
+              400: '#f3d27a',
+              500: '#d4af37',
+              600: '#aa851c',
+            },
+            rose: {
+              enchanted: '#9e1b32',
+              crimson: '#c9203e',
+              deep: '#6b0f1f'
+            },
+            parchment: '#fdf8ef'
+          },
+          fontFamily: {
+            fairy: ['"Cinzel Decorative"', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos personalizados para animaciones mágicas, brillos y partículas */
+    body {
+      background-color: #070c1d;
+      color: #fdf8ef;
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+    }
+
+    /* Degradado dorado metálico para textos */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #fae596 0%, #d4af37 45%, #fff3b8 70%, #aa851c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 15px rgba(212, 175, 55, 0.25);
+    }
+
+    /* Botón mágico con efecto de destello deslizante */
+    .btn-magic {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #9e1b32 0%, #c9203e 50%, #7d1124 100%);
+      border: 2px solid #f3d27a;
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.45), inset 0 0 12px rgba(250, 229, 150, 0.3);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+
+    .btn-magic:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 0 35px rgba(243, 210, 122, 0.75), inset 0 0 16px rgba(250, 229, 150, 0.5);
+    }
+
+    .btn-magic:active {
+      transform: scale(0.98);
+    }
+
+    .btn-magic::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(250, 229, 150, 0.55) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(25deg);
+      animation: shimmer 3.5s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -75%; }
+      55% { left: 135%; }
+      100% { left: 135%; }
+    }
+
+    /* Animación flotante suave para la cúpula de la rosa */
+    @keyframes floatDome {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .dome-float {
+      animation: floatDome 4.5s ease-in-out infinite;
+    }
+
+    /* Resplandor pulsante de la rosa encantada */
+    @keyframes roseGlow {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(201, 32, 62, 0.7)) drop-shadow(0 0 24px rgba(212, 175, 55, 0.35)); }
+      50% { filter: drop-shadow(0 0 20px rgba(235, 52, 85, 0.95)) drop-shadow(0 0 36px rgba(243, 210, 122, 0.6)); }
+    }
+
+    .rose-glow {
+      animation: roseGlow 3.2s ease-in-out infinite;
+    }
+
+    /* Animación de caída de pétalos y destellos */
+    @keyframes fallPetal {
+      0% {
+        transform: translateY(-20px) rotate(0deg) translateX(0px);
+        opacity: 0;
+      }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.85; }
+      100% {
+        transform: translateY(105vh) rotate(360deg) translateX(35px);
+        opacity: 0;
+      }
+    }
+
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 5;
+      animation: fallPetal linear infinite;
+    }
+
+    /* Marco ornamental estilo cuento de hadas */
+    .ornate-card {
+      background: linear-gradient(180deg, rgba(21, 34, 75, 0.88) 0%, rgba(13, 22, 51, 0.95) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55), inset 0 0 25px rgba(212, 175, 55, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Transiciones de apertura de portada */
+    #cover-screen {
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+    }
+
+    #cover-screen.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #main-invitation {
+      transition: opacity 1.1s ease 0.25s, transform 1.1s ease 0.25s;
+    }
+
+    #main-invitation.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-royal-950">
+
+  <!-- Contenedor de partículas mágicas (pétalos y destellos dorados) -->
+  <div id="particles-container" aria-hidden="true"></div>
+
+  <!-- Control flotante de Música Instrumental (aparece tras abrir la invitación) -->
+  <button id="music-toggle-btn" onclick="toggleMusic()" aria-label="Activar o pausar música"
+    class="hidden fixed bottom-5 right-5 z-40 w-13 h-13 p-3.5 rounded-full bg-royal-800/90 border-2 border-gold-400 text-gold-300 shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center justify-center backdrop-blur-md">
+    <i id="music-icon" class="fa-solid fa-volume-high text-lg"></i>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- 1. PANTALLA DE PORTADA INICIAL (Réplica interactiva del PDF enviado)  -->
+  <!-- ===================================================================== -->
+  <section id="cover-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-5 py-6 bg-[radial-gradient(ellipse_at_top,_#1e326e_0%,_#0d1633_55%,_#070c1d_100%)] overflow-y-auto">
+    
+    <!-- Marco interior dorado con esquinas ornamentales -->
+    <div class="relative w-full max-w-md my-auto rounded-3xl border-2 border-gold-500/70 bg-royal-900/75 backdrop-blur-md px-6 py-8 sm:px-8 sm:py-10 text-center shadow-[0_0_50px_rgba(0,0,0,0.85)]">
+      
+      <!-- Esquinas decorativas doradas -->
+      <div class="absolute top-3 left-3 w-7 h-7 border-t-2 border-l-2 border-gold-300 rounded-tl-xl"></div>
+      <div class="absolute top-3 right-3 w-7 h-7 border-t-2 border-r-2 border-gold-300 rounded-tr-xl"></div>
+      <div class="absolute bottom-3 left-3 w-7 h-7 border-b-2 border-l-2 border-gold-300 rounded-bl-xl"></div>
+      <div class="absolute bottom-3 right-3 w-7 h-7 border-b-2 border-r-2 border-gold-300 rounded-br-xl"></div>
+
+      <!-- Encabezado sutil -->
+      <p class="font-fairy text-xs sm:text-sm tracking-[0.28em] uppercase text-gold-300 mb-2">
+        ✦ Érase una vez... ✦
+      </p>
+
+      <!-- Ilustración SVG Animada: Rosa Encantada en Cúpula de Cristal -->
+      <div class="dome-float mx-auto my-3 w-40 h-48 sm:w-44 sm:h-52 flex items-center justify-center">
+        <svg viewBox="0 0 220 270" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Gradiente de cristal -->
+            <linearGradient id="glassDome" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+              <stop offset="35%" stop-color="#93c5fd" stop-opacity="0.10" />
+              <stop offset="70%" stop-color="#fae596" stop-opacity="0.12" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.28" />
+            </linearGradient>
+            <!-- Gradiente base dorada -->
+            <linearGradient id="goldBase" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8c6812" />
+              <stop offset="30%" stop-color="#f3d27a" />
+              <stop offset="50%" stop-color="#fff4c2" />
+              <stop offset="75%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#7a590c" />
+            </linearGradient>
+            <!-- Gradiente pétalos rosa roja -->
+            <radialGradient id="rosePetal" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#ff4d6d" />
+              <stop offset="55%" stop-color="#c9184a" />
+              <stop offset="100%" stop-color="#590d22" />
+            </radialGradient>
+          </defs>
+
+          <!-- Halo mágico detrás de la rosa -->
+          <circle cx="110" cy="115" r="56" fill="#f3d27a" opacity="0.12" />
+          <circle cx="110" cy="115" r="36" fill="#ff4d6d" opacity="0.15" />
+
+          <!-- Tallo y hojas verdes encantadas -->
+          <path d="M110 132 Q105 175 112 222" stroke="#2d6a4f" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <path d="M108 168 Q82 158 76 173 Q92 183 108 174 Z" fill="#40916c" stroke="#1b4332" stroke-width="1"/>
+          <path d="M110 185 Q136 173 142 188 Q126 198 110 190 Z" fill="#2d6a4f" stroke="#1b4332" stroke-width="1"/>
+
+          <!-- Rosa Encantada -->
+          <g class="rose-glow">
+            <!-- Pétalos exteriores -->
+            <path d="M110 82 C82 78, 74 114, 96 130 C104 135, 116 135, 124 130 C146 114, 138 78, 110 82 Z" fill="url(#rosePetal)" />
+            <path d="M88 96 C75 106, 82 132, 106 134 C96 122, 92 108, 88 96 Z" fill="#800f2f" opacity="0.85"/>
+            <path d="M132 96 C145 106, 138 132, 114 134 C124 122, 128 108, 132 96 Z" fill="#800f2f" opacity="0.85"/>
+            <!-- Pétalos centrales en espiral -->
+            <path d="M96 92 C102 74, 122 74, 126 94 C128 112, 118 124, 110 124 C98 124, 92 108, 96 92 Z" fill="url(#rosePetal)" stroke="#ff758f" stroke-width="0.8"/>
+            <path d="M102 90 C108 80, 118 82, 118 94 C118 104, 108 108, 103 100 C100 95, 101 92, 102 90 Z" fill="#ff758f" opacity="0.75"/>
+          </g>
+
+          <!-- Pétalos caídos sobre la base -->
+          <path d="M74 221 C66 218, 63 225, 72 227 C79 228, 81 223, 74 221 Z" fill="#c9184a" />
+          <path d="M138 220 C147 217, 151 224, 141 227 C134 228, 132 222, 138 220 Z" fill="#a4133c" />
+
+          <!-- Destellos mágicos dentro de la cúpula -->
+          <circle cx="82" cy="95" r="2.2" fill="#fae596">
+            <animate attributeName="opacity" values="0.2;1;0.2" dur="2s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="140" cy="112" r="2.5" fill="#fff3b8">
+            <animate attributeName="opacity" values="1;0.2;1" dur="2.5s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="94" cy="148" r="1.8" fill="#fae596">
+            <animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="132" cy="158" r="2" fill="#fae596">
+            <animate attributeName="opacity" values="0.9;0.1;0.9" dur="2.2s" repeatCount="indefinite" />
+          </circle>
+
+          <!-- Cúpula de Cristal -->
+          <path d="M48 222 L48 92 C48 45, 172 45, 172 92 L172 222 Z" fill="url(#glassDome)" stroke="#f3d27a" stroke-width="1.5" stroke-opacity="0.65"/>
+          <!-- Reflejo curvo del cristal -->
+          <path d="M60 212 L60 94 C60 62, 95 54, 112 54" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+          <!-- Perilla superior de la cúpula -->
+          <circle cx="110" cy="40" r="7" fill="url(#goldBase)" stroke="#fff3b8" stroke-width="1"/>
+
+          <!-- Base Real Dorada -->
+          <rect x="40" y="222" width="140" height="10" rx="5" fill="url(#goldBase)" />
+          <rect x="30" y="232" width="160" height="14" rx="7" fill="url(#goldBase)" />
+          <ellipse cx="110" cy="246" rx="82" ry="5" fill="#5c4208" opacity="0.6"/>
+        </svg>
+      </div>
+
+      <!-- Título principal -->
+      <h1 class="font-fairy text-3xl sm:text-4xl font-bold text-gold-gradient tracking-wide leading-tight">
+        Mis 15 Años
+      </h1>
+
+      <!-- Nombre de la Quinceañera -->
+      <p class="font-script text-5xl sm:text-6xl text-gold-300 my-1 drop-shadow-[0_2px_10px_rgba(212,175,55,0.45)]">
+        Sofía Ugueto
+      </p>
+
+      <!-- Divisor ornamental -->
+      <div class="flex items-center justify-center gap-3 my-3">
+        <span class="h-[1px] w-14 bg-gradient-to-r from-transparent to-gold-400"></span>
+        <i class="fa-solid fa-crown text-gold-400 text-sm"></i>
+        <span class="h-[1px] w-14 bg-gradient-to-l from-transparent to-gold-400"></span>
+      </div>
+
+      <!-- Fecha exacta solicitada -->
+      <p class="font-fairy text-base sm:text-lg font-bold tracking-[0.16em] text-parchment mb-6">
+        19 - Diciembre - 2026
+      </p>
+
+      <!-- Botón Interactivo Llamativo -->
+      <button id="open-invitation-btn" onclick="openInvitation()"
+        class="btn-magic w-full py-4 px-5 rounded-2xl text-parchment font-serif text-lg sm:text-xl font-bold tracking-wide flex items-center justify-center gap-3 cursor-pointer">
+        <i class="fa-solid fa-wand-magic-sparkles text-gold-300 text-xl animate-pulse"></i>
+        <span>¡Dale click para ver la invitación completa!</span>
+      </button>
+
+      <p class="text-xs text-gold-300/75 mt-3 italic">
+        Toca el botón para abrir tu pase mágico con música
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. INVITACIÓN COMPLETA INTERACTIVA (Se despliega al hacer clic)       -->
+  <!-- ===================================================================== -->
+  <main id="main-invitation" class="opacity-0 translate-y-6 hidden relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pt-8 pb-24 space-y-8">
+
+    <!-- Tarjeta de Bienvenida / Cuento -->
+    <header class="ornate-card rounded-3xl p-7 sm:p-10 text-center relative overflow-hidden">
+      <div class="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-gold-400/80 rounded-tl-lg"></div>
+      <div class="absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-gold-400/80 rounded-tr-lg"></div>
+      <div class="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-gold-400/80 rounded-bl-lg"></div>
+      <div class="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-gold-400/80 rounded-br-lg"></div>
+
+      <span class="inline-block px-4 py-1 rounded-full bg-rose-enchanted/30 border border-gold-400/50 text-gold-300 font-fairy text-xs tracking-[0.22em] uppercase mb-3">
+        Nuestro Huésped Sea Usted
+      </span>
+
+      <h2 class="font-fairy text-3xl sm:text-4xl font-bold text-gold-gradient mb-1">
+        Mis 15 Años
+      </h2>
+      <h3 class="font-script text-6xl sm:text-7xl text-gold-300 my-2">
+        Sofía Ugueto
+      </h3>
+
+      <p class="font-serif text-lg sm:text-xl text-parchment/90 italic leading-relaxed max-w-lg mx-auto mt-4">
+        "Hay momentos en la vida que imaginamos, soñamos y esperamos. Uno de esos momentos mágicos ha llegado, y deseo compartirlo con las personas que hacen mi historia inolvidable."
+      </p>
+
+      <div class="mt-6 pt-5 border-t border-gold-500/30">
+        <p class="font-fairy text-xs tracking-[0.2em] uppercase text-gold-400 mb-1">Sábado</p>
+        <p class="font-fairy text-2xl sm:text-3xl font-bold text-parchment tracking-wider">
+          19 · DICIEMBRE · 2026
+        </p>
+        <p class="font-serif text-lg text-gold-300 mt-1 font-semibold">09:00 PM</p>
+      </div>
+    </header>
+
+    <!-- Cuenta Regresiva en Vivo -->
+    <section class="ornate-card rounded-3xl p-6 sm:p-8 text-center">
+      <div class="flex items-center justify-center gap-2 text-gold-300 mb-2">
+        <i class="fa-regular fa-clock text-sm"></i>
+        <h3 class="font-fairy text-sm sm:text-base tracking-[0.2em] uppercase">
+          Faltan para el Gran Baile
+        </h3>
+      </div>
+
+      <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-4 mt-4">
+        <div class="rounded-2xl bg-royal-950/80 border border-gold-500/40 py-3 px-2">
+          <span id="cd-days" class="block font-fairy text-2xl sm:text-4xl font-bold text-gold-300">00</span>
+          <span class="text-xs sm:text-sm uppercase tracking-wider text-parchment/75">Días</span>
+        </div>
+        <div class="rounded-2xl bg-royal-950/80 border border-gold-500/40 py-3 px-2">
+          <span id="cd-hours" class="block font-fairy text-2xl sm:text-4xl font-bold text-gold-300">00</span>
+          <span class="text-xs sm:text-sm uppercase tracking-wider text-parchment/75">Horas</span>
+        </div>
+        <div class="rounded-2xl bg-royal-950/80 border border-gold-500/40 py-3 px-2">
+          <span id="cd-minutes" class="block font-fairy text-2xl sm:text-4xl font-bold text-gold-300">00</span>
+          <span class="text-xs sm:text-sm uppercase tracking-wider text-parchment/75">Min</span>
+        </div>
+        <div class="rounded-2xl bg-royal-950/80 border border-gold-500/40 py-3 px-2">
+          <span id="cd-seconds" class="block font-fairy text-2xl sm:text-4xl font-bold text-rose-400">00</span>
+          <span class="text-xs sm:text-sm uppercase tracking-wider text-parchment/75">Seg</span>
+        </div>
+      </div>
+
+      <!-- Botón Interactivo: Agendar en Calendario -->
+      <button onclick="downloadCalendarEvent()"
+        class="mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-royal-800 hover:bg-royal-700 border border-gold-400/70 text-gold-300 font-serif text-lg font-semibold transition-all active:scale-95 cursor-pointer shadow-lg">
+        <i class="fa-solid fa-calendar-plus text-gold-400"></i>
+        <span>Agendar en Calendario</span>
+      </button>
+    </section>
+
+    <!-- Lugar de la Celebración con botón de Google Maps -->
+    <section class="ornate-card rounded-3xl p-7 sm:p-8 text-center">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-rose-enchanted/30 border border-gold-400 flex items-center justify-center text-gold-300 text-2xl shadow-inner">
+        <i class="fa-solid fa-crown"></i>
+      </div>
+      <span class="inline-block px-3 py-0.5 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-300 font-fairy text-[11px] tracking-[0.2em] uppercase mb-2">
+        Lugar de la Celebración
+      </span>
+      <h3 class="font-fairy text-2xl sm:text-3xl font-bold text-gold-gradient mb-2">
+        Casa de mis Abuelos
+      </h3>
+      <p class="font-serif text-xl font-bold text-parchment">
+        Sábado 19 de Diciembre · 09:00 PM
+      </p>
+      <p class="font-serif text-base text-parchment/80 max-w-md mx-auto mt-1">
+        Te esperamos con los brazos abiertos para celebrar juntos esta noche mágica e inolvidable.
+      </p>
+
+      <a href="https://maps.app.goo.gl/FYGibnq4kXK6frmMA?g_st=ac" target="_blank" rel="noopener noreferrer"
+        class="mt-6 w-full sm:w-auto inline-flex py-3.5 px-7 rounded-xl bg-gradient-to-r from-gold-600 via-gold-500 to-gold-600 text-royal-950 font-serif text-lg font-bold items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all shadow-md">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>Ver Ubicación en Google Maps</span>
+      </a>
+    </section>
+
+    <!-- Código de Vestimenta y Lluvia de Sobres -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Código de Vestimenta -->
+      <div class="ornate-card rounded-3xl p-6 sm:p-7 text-center flex flex-col justify-between">
+        <div>
+          <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-royal-950 border border-gold-400 flex items-center justify-center text-gold-300 text-2xl">
+            <i class="fa-solid fa-user-tie"></i>
+          </div>
+          <h3 class="font-fairy text-xl font-bold text-gold-gradient mb-2">Código de Vestimenta</h3>
+          <p class="font-fairy text-lg text-gold-300 tracking-wider uppercase mb-2">Semi Formal</p>
+          <p class="font-serif text-base text-parchment/85 leading-relaxed">
+            Luce tu mejor estilo semi formal para disfrutar de este gran baile encantado.
+          </p>
+        </div>
+        <div class="mt-5 py-3 px-4 rounded-xl bg-rose-enchanted/30 border border-gold-400/60 text-gold-300 text-sm font-serif italic shadow-inner">
+          <i class="fa-solid fa-sparkles mr-1 text-gold-400"></i> Reservando el color <strong>dorado y champán</strong> exclusivamente para la quinceañera.
+        </div>
+      </div>
+
+      <!-- Sugerencia de Regalos / Lluvia de Sobres y Pago Móvil -->
+      <div class="ornate-card rounded-3xl p-6 sm:p-7 text-center flex flex-col justify-between">
+        <div>
+          <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-royal-950 border border-gold-400 flex items-center justify-center text-gold-300 text-2xl">
+            <i class="fa-solid fa-envelope-open-text"></i>
+          </div>
+          <h3 class="font-fairy text-xl font-bold text-gold-gradient mb-2">Lluvia de Sobres y Pago Móvil</h3>
+          <p class="font-serif text-base text-parchment/85 leading-relaxed">
+            Tu presencia es mi mejor regalo, pero si deseas tener un detalle conmigo, será recibido con mucho cariño en efectivo o vía Pago Móvil.
+          </p>
+        </div>
+
+        <button onclick="openGiftModal()"
+          class="mt-6 w-full py-3 px-4 rounded-xl bg-royal-800 hover:bg-royal-700 border border-gold-400 text-gold-300 font-serif text-lg font-bold flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer shadow-md">
+          <i class="fa-solid fa-mobile-screen-button text-gold-400"></i>
+          <span>Ver Datos de Pago Móvil</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Confirmación de Asistencia (RSVP) por WhatsApp -->
+    <section class="ornate-card rounded-3xl p-7 sm:p-9 text-center">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-rose-enchanted/30 border border-gold-400 flex items-center justify-center text-gold-300 text-2xl">
+        <i class="fa-brands fa-whatsapp"></i>
+      </div>
+      <h3 class="font-fairy text-2xl sm:text-3xl font-bold text-gold-gradient mb-2">
+        Confirmar Asistencia
+      </h3>
+      <p class="font-serif text-lg text-parchment/85 max-w-md mx-auto mb-6">
+        Por favor confirma tu asistencia con anticipación para reservar tu lugar en nuestra celebración.
+      </p>
+
+      <form id="rsvp-form" onsubmit="sendWhatsAppRSVP(event)" class="max-w-md mx-auto space-y-4 text-left">
+        <div>
+          <label for="guest-name" class="block font-serif text-base font-semibold text-gold-300 mb-1">
+            Nombre y Apellido del Invitado *
+          </label>
+          <input type="text" id="guest-name" required placeholder="Ej. Familia Pérez / María Gómez"
+            class="w-full px-4 py-3 rounded-xl bg-royal-950/90 border border-gold-500/50 text-parchment placeholder-parchment/40 font-serif text-lg focus:outline-none focus:border-gold-300">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="guest-passes" class="block font-serif text-base font-semibold text-gold-300 mb-1">
+              Número de Pases *
+            </label>
+            <select id="guest-passes"
+              class="w-full px-4 py-3 rounded-xl bg-royal-950/90 border border-gold-500/50 text-parchment font-serif text-lg focus:outline-none focus:border-gold-300">
+              <option value="1 pase">1 Pase</option>
+              <option value="2 pases" selected>2 Pases</option>
+              <option value="3 pases">3 Pases</option>
+              <option value="4 pases">4 Pases</option>
+              <option value="5 pases">5 Pases</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="guest-status" class="block font-serif text-base font-semibold text-gold-300 mb-1">
+              Asistencia *
+            </label>
+            <select id="guest-status"
+              class="w-full px-4 py-3 rounded-xl bg-royal-950/90 border border-gold-500/50 text-parchment font-serif text-lg focus:outline-none focus:border-gold-300">
+              <option value="¡Sí, asistiré con alegría!">¡Sí, asistiré!</option>
+              <option value="Lamentablemente no podré asistir">No podré asistir</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="guest-message" class="block font-serif text-base font-semibold text-gold-300 mb-1">
+            Mensaje o dedicatoria para Sofía Ugueto (opcional)
+          </label>
+          <input type="text" id="guest-message" placeholder="¡Muchas felicidades en tus 15 años, Sofía!"
+            class="w-full px-4 py-3 rounded-xl bg-royal-950/90 border border-gold-500/50 text-parchment placeholder-parchment/40 font-serif text-lg focus:outline-none focus:border-gold-300">
+        </div>
+
+        <button type="submit"
+          class="btn-magic w-full mt-2 py-4 px-6 rounded-2xl text-parchment font-serif text-xl font-bold flex items-center justify-center gap-3 cursor-pointer">
+          <i class="fa-brands fa-whatsapp text-2xl text-gold-300"></i>
+          <span>Confirmar Asistencia por WhatsApp</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Pie de página encantado -->
+    <footer class="text-center pt-4 pb-6 text-gold-300/80">
+      <p class="font-script text-4xl text-gold-300 mb-1">Te esperamos</p>
+      <p class="font-fairy text-xs tracking-[0.25em] uppercase">Sofía Ugueto · Mis 15 Años · 19.12.2026 · 09:00 PM</p>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL INTERACTIVO: DATOS DE PAGO MÓVIL Y LLUVIA DE SOBRES             -->
+  <!-- ===================================================================== -->
+  <div id="gift-modal" onclick="if(event.target === this) closeGiftModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-royal-950/85 backdrop-blur-md">
+    <div class="ornate-card relative w-full max-w-md rounded-3xl p-6 sm:p-8 text-center animate-[fadeIn_0.25s_ease]">
+      <button onclick="closeGiftModal()" aria-label="Cerrar ventana"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-royal-950 border border-gold-500/50 text-gold-300 hover:bg-rose-enchanted transition-colors flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-gold-500/20 border border-gold-400 flex items-center justify-center text-gold-300 text-xl">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+      </div>
+      <h4 class="font-fairy text-2xl font-bold text-gold-gradient mb-1">Datos de Pago Móvil</h4>
+      <p class="font-serif text-base text-parchment/85 mb-5">
+        En la recepción contaremos con un cofre encantado para sobres, o puedes realizar tu obsequio digital con estos datos:
+      </p>
+
+      <div class="space-y-3 text-left bg-royal-950/90 border border-gold-500/40 rounded-2xl p-4 font-serif text-base">
+        <!-- Titular -->
+        <div class="flex justify-between items-center border-b border-gold-500/20 pb-2">
+          <span class="text-gold-300/80 text-sm">Quinceañera:</span>
+          <span class="font-bold text-parchment">Sofía Ugueto</span>
+        </div>
+
+        <!-- Banco Mercantil (0105) -->
+        <div class="flex justify-between items-center border-b border-gold-500/20 pb-2.5 gap-2">
+          <div>
+            <span class="block text-xs text-gold-300/75 uppercase tracking-wider">Banco</span>
+            <span class="font-bold text-parchment text-lg">0105 - Banco Mercantil</span>
+          </div>
+          <button type="button" onclick="copySingleField('0105', this)"
+            class="px-3 py-1.5 rounded-lg bg-royal-800 hover:bg-royal-700 border border-gold-400/60 text-gold-300 text-xs font-sans font-semibold flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer shrink-0">
+            <i class="fa-regular fa-copy"></i>
+            <span>0105</span>
+          </button>
+        </div>
+
+        <!-- Teléfono -->
+        <div class="flex justify-between items-center border-b border-gold-500/20 pb-2.5 gap-2">
+          <div>
+            <span class="block text-xs text-gold-300/75 uppercase tracking-wider">Teléfono</span>
+            <span class="font-bold text-gold-300 text-lg tracking-wide">04125728442</span>
+          </div>
+          <button type="button" onclick="copySingleField('04125728442', this)"
+            class="px-3 py-1.5 rounded-lg bg-royal-800 hover:bg-royal-700 border border-gold-400/60 text-gold-300 text-xs font-sans font-semibold flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer shrink-0">
+            <i class="fa-regular fa-copy"></i>
+            <span>Copiar</span>
+          </button>
+        </div>
+
+        <!-- Cédula de Identidad -->
+        <div class="flex justify-between items-center pt-0.5 gap-2">
+          <div>
+            <span class="block text-xs text-gold-300/75 uppercase tracking-wider">Cédula de Identidad</span>
+            <span class="font-bold text-gold-300 text-lg tracking-wide">V-30.888.741</span>
+          </div>
+          <button type="button" onclick="copySingleField('30888741', this)"
+            class="px-3 py-1.5 rounded-lg bg-royal-800 hover:bg-royal-700 border border-gold-400/60 text-gold-300 text-xs font-sans font-semibold flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer shrink-0">
+            <i class="fa-regular fa-copy"></i>
+            <span>30888741</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Botón para copiar todos los datos juntos -->
+      <button type="button" onclick="copyAllPagoMovil()"
+        class="mt-5 w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-gold-600 via-gold-500 to-gold-600 text-royal-950 font-serif text-lg font-bold flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all cursor-pointer shadow-lg">
+        <i class="fa-solid fa-copy"></i>
+        <span id="copy-all-btn-label">Copiar Todos los Datos</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPTS DE INTERACTIVIDAD, MÚSICA, CUENTA REGRESIVA Y WHATSAPP        -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. GENERADOR DE PÉTALOS Y DESTELLOS MÁGICOS FLOTANTES
+    function createMagicParticles() {
+      const container = document.getElementById('particles-container');
+      const particleCount = 22;
+
+      for (let i = 0; i < particleCount; i++) {
+        const el = document.createElement('div');
+        el.className = 'sparkle-particle';
+        const isPetal = i % 3 === 0;
+
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDuration = (Math.random() * 7 + 8) + 's';
+        el.style.animationDelay = (Math.random() * 8) + 's';
+
+        if (isPetal) {
+          // Pétalo de rosa carmesí
+          el.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2C7 6 4 12 8 18C11 22 17 21 19 16C21 10 16 5 12 2Z" fill="#c9203e" opacity="0.75"/></svg>`;
+        } else {
+          // Destello dorado
+          const size = Math.random() * 5 + 3;
+          el.style.width = size + 'px';
+          el.style.height = size + 'px';
+          el.style.borderRadius = '50%';
+          el.style.background = 'radial-gradient(circle, #fff4c2 0%, #d4af37 70%, transparent 100%)';
+          el.style.boxShadow = '0 0 8px #f3d27a';
+        }
+        container.appendChild(el);
+      }
+    }
+
+    // 2. MELODÍA INSTRUMENTAL DE VALS DE CUENTO DE HADAS (Tone.js)
+    let isPlayingMusic = false;
+    let musicLoop = null;
+    let synth = null;
+
+    async function startFairyWaltz() {
+      try {
+        await Tone.start();
+        if (!synth) {
+          const reverb = new Tone.Reverb({ decay: 3.5, wet: 0.45 }).toDestination();
+          synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'sine' },
+            envelope: { attack: 0.12, decay: 0.4, sustain: 0.35, release: 1.6 }
+          }).connect(reverb);
+          synth.volume.value = -10;
+
+          // Notas suaves estilo vals encantado (inspirado en melodía clásica de salón)
+          const notes = [
+            { time: '0:0:0', note: ['D4', 'F#4', 'A4'], dur: '2n' },
+            { time: '0:2:0', note: 'E4', dur: '4n' },
+            { time: '1:0:0', note: ['G4', 'B4', 'D5'], dur: '2n' },
+            { time: '1:2:0', note: 'F#4', dur: '4n' },
+            { time: '2:0:0', note: ['A4', 'C#5', 'E5'], dur: '2n.' },
+            { time: '3:0:0', note: ['D4', 'F#4', 'D5'], dur: '2n.' }
+          ];
+
+          Tone.Transport.bpm.value = 108;
+          musicLoop = new Tone.Part((time, value) => {
+            synth.triggerAttackRelease(value.note, value.dur, time);
+          }, notes);
+          musicLoop.loop = true;
+          musicLoop.loopEnd = '4m';
+        }
+        Tone.Transport.start();
+        musicLoop.start(0);
+        isPlayingMusic = true;
+        updateMusicIcon();
+      } catch (err) {
+        console.warn('Audio en espera de interacción:', err);
+      }
+    }
+
+    function toggleMusic() {
+      if (!isPlayingMusic) {
+        startFairyWaltz();
+      } else {
+        Tone.Transport.pause();
+        isPlayingMusic = false;
+        updateMusicIcon();
+      }
+    }
+
+    function updateMusicIcon() {
+      const icon = document.getElementById('music-icon');
+      if (isPlayingMusic) {
+        icon.className = 'fa-solid fa-volume-high text-lg text-gold-300';
+      } else {
+        icon.className = 'fa-solid fa-volume-xmark text-lg text-parchment/60';
+      }
+    }
+
+    // 3. APERTURA SUAVE DE LA PORTADA HACIA LA INVITACIÓN COMPLETA
+    function openInvitation() {
+      const cover = document.getElementById('cover-screen');
+      const main = document.getElementById('main-invitation');
+      const musicBtn = document.getElementById('music-toggle-btn');
+
+      // Inicia música instrumental suave
+      startFairyWaltz();
+
+      // Transición de portada
+      cover.classList.add('opened');
+      main.classList.remove('hidden');
+      musicBtn.classList.remove('hidden');
+
+      // Permite que el navegador procese el display antes de animar opacidad
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          main.classList.add('revealed');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    // 4. CUENTA REGRESIVA EN VIVO HACIA EL 19 DE DICIEMBRE DE 2026 A LAS 09:00 PM
+    function updateCountdown() {
+      // Fecha objetivo: 19 de Diciembre de 2026 a las 21:00 (09:00 PM)
+      const targetDate = new Date('2026-12-19T21:00:00').getTime();
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-minutes').textContent = '00';
+        document.getElementById('cd-seconds').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    // 5. AGENDAR EN CALENDARIO (Descarga archivo .ICS del 19 de diciembre de 2026 de 9:00 PM a 2:00 AM)
+    function downloadCalendarEvent() {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Mis 15 Anos Sofia Ugueto//ES',
+        'BEGIN:VEVENT',
+        'UID:mis15-sofia-ugueto-20261219@invitacion.com',
+        'DTSTAMP:20260101T000000Z',
+        'DTSTART:20261219T210000',
+        'DTEND:20261220T020000',
+        'SUMMARY:Mis 15 Años - Sofía Ugueto',
+        'DESCRIPTION:Celebración de Mis 15 Años con temática de La Bella y la Bestia. Código de vestimenta: Semi Formal (reservando dorado y champán). Ubicación: https://maps.app.goo.gl/FYGibnq4kXK6frmMA?g_st=ac',
+        'LOCATION:Casa de mis Abuelos (https://maps.app.goo.gl/FYGibnq4kXK6frmMA?g_st=ac)',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'Mis_15_Anos_Sofia_Ugueto.ics');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    // 6. MODAL DE PAGO MÓVIL Y COPIADO AL PORTAPAPELES
+    function openGiftModal() {
+      const modal = document.getElementById('gift-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGiftModal() {
+      const modal = document.getElementById('gift-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyTextToClipboard(text) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+    }
+
+    function copySingleField(value, buttonEl) {
+      copyTextToClipboard(value);
+      const labelSpan = buttonEl.querySelector('span');
+      const originalText = labelSpan.textContent;
+      labelSpan.textContent = '¡Copiado!';
+      buttonEl.classList.add('bg-rose-enchanted', 'text-parchment');
+      setTimeout(() => {
+        labelSpan.textContent = originalText;
+        buttonEl.classList.remove('bg-rose-enchanted', 'text-parchment');
+      }, 1800);
+    }
+
+    function copyAllPagoMovil() {
+      const fullDetails = [
+        'Pago Móvil - Mis 15 Años Sofía Ugueto',
+        'Banco: 0105 - Banco Mercantil',
+        'Teléfono: 04125728442',
+        'Cédula: 30888741'
+      ].join('\n');
+
+      copyTextToClipboard(fullDetails);
+
+      const label = document.getElementById('copy-all-btn-label');
+      label.textContent = '¡Todos los Datos Copiados!';
+      setTimeout(() => {
+        label.textContent = 'Copiar Todos los Datos';
+      }, 2200);
+    }
+
+    // 7. CONFIRMACIÓN DE ASISTENCIA POR WHATSAPP (RSVP)
+    function sendWhatsAppRSVP(event) {
+      event.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const passes = document.getElementById('guest-passes').value;
+      const status = document.getElementById('guest-status').value;
+      const msg = document.getElementById('guest-message').value.trim();
+
+      let whatsappText = `🌹 *Confirmación Mis 15 Años - Sofía Ugueto* 👑\n`;
+      whatsappText += `_(Para Sofía Ugueto)_\n\n`;
+      whatsappText += `✨ *Invitado:* ${name}\n`;
+      whatsappText += `🎟️ *Pases:* ${passes}\n`;
+      whatsappText += `💌 *Respuesta:* ${status}\n`;
+      if (msg) {
+        whatsappText += `📝 *Mensaje:* "${msg}"\n`;
+      }
+      whatsappText += `\n📅 Fecha: 19 - Diciembre - 2026 · ⏰ 09:00 PM\n`;
+      whatsappText += `📍 Lugar: Casa de mis Abuelos`;
+
+      const encodedMessage = encodeURIComponent(whatsappText);
+      const whatsappUrl = `https://wa.link/t9a062?text=${encodedMessage}`;
+
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // Inicialización al cargar la ventana
+    window.addEventListener('DOMContentLoaded', () => {
+      createMagicParticles();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    });
+  </script>
+</body>
+</html>
