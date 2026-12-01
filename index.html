@@ -859,8 +859,7 @@
       const status = document.getElementById('guest-status').value;
       const msg = document.getElementById('guest-message').value.trim();
 
-      let whatsappText = `🌹 *Confirmación Mis 15 Años - Sofía Ugueto* 👑\n`;
-      whatsappText += `_(Para Sofía Ugueto)_\n\n`;
+      let whatsappText = `🌹 *Confirmación Mis 15 Años - Sofía Ugueto* 👑\n\n`;
       whatsappText += `✨ *Invitado:* ${name}\n`;
       whatsappText += `🎟️ *Pases:* ${passes}\n`;
       whatsappText += `💌 *Respuesta:* ${status}\n`;
@@ -871,7 +870,8 @@
       whatsappText += `📍 Lugar: Casa de mis Abuelos (Petare, Carpintero, Calle Lara parte baja)`;
 
       const encodedMessage = encodeURIComponent(whatsappText);
-      const whatsappUrl = `https://wa.link/t9a062?text=${encodedMessage}`;
+      // Usamos api.whatsapp.com/send que preserva el parámetro ?text= de forma más confiable en móviles y enlaces cortos
+      const whatsappUrl = `https://api.whatsapp.com/send?text=${encodedMessage}`;
 
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     }
