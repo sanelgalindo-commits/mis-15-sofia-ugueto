@@ -858,6 +858,8 @@
       const passes = document.getElementById('guest-passes').value;
       const status = document.getElementById('guest-status').value;
       const msg = document.getElementById('guest-message').value.trim();
+      // Número de destino en formato internacional para Venezuela (58 + 4125729442)
+      const recipientPhone = '584125729442';
 
       let whatsappText = `🌹 *Confirmación Mis 15 Años - Sofía Ugueto* 👑\n\n`;
       whatsappText += `✨ *Invitado:* ${name}\n`;
@@ -870,8 +872,8 @@
       whatsappText += `📍 Lugar: Casa de mis Abuelos (Petare, Carpintero, Calle Lara parte baja)`;
 
       const encodedMessage = encodeURIComponent(whatsappText);
-      // Usamos api.whatsapp.com/send que preserva el parámetro ?text= de forma más confiable en móviles y enlaces cortos
-      const whatsappUrl = `https://api.whatsapp.com/send?text=${encodedMessage}`;
+      // Abre el chat directo hacia el número configurado con el mensaje completo
+      const whatsappUrl = `https://api.whatsapp.com/send?phone=${recipientPhone}&text=${encodedMessage}`;
 
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     }
